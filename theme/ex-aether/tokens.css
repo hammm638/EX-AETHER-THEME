@@ -1,67 +1,77 @@
-
 /*
- * EX AETHER THEME 1.0.0
+ * EX AETHER THEME 1.2.0
  * Developed by EX TOOLS BUILDERS
  * Uses official Pterodactyl 2.x theme design tokens.
  */
 
 /* Light palette */
 :root {
-  --background: #f5f7fb;
-  --foreground: #172033;
-  --muted-foreground: #68758b;
+  --background: #f4f7fc;
+  --foreground: #121c30;
+  --muted-foreground: #586680;
   --card: #ffffff;
-  --card-foreground: #172033;
+  --card-foreground: #121c30;
   --popover: #ffffff;
-  --popover-foreground: #172033;
-  --muted: #edf1f7;
-  --primary: #2563eb;
+  --popover-foreground: #121c30;
+  --muted: #ebf0f8;
+  --primary: #1d63f0;
   --primary-foreground: #ffffff;
-  --secondary: #e8eef8;
-  --secondary-foreground: #23324a;
-  --accent: #e7efff;
-  --accent-foreground: #1d4ed8;
-  --border: #e1e7f0;
-  --input: #e1e7f0;
-  --ring: #60a5fa;
-  --success: #16a36a;
+  --secondary: #e4ebf7;
+  --secondary-foreground: #1f2e4a;
+  --accent: #e3edff;
+  --accent-foreground: #1a48c4;
+  --border: #dbe3f0;
+  --input: #d3dcec;
+  --ring: #3f88ff;
+  --success: #12935f;
   --success-foreground: #ffffff;
-  --warning: #d58a16;
+  --warning: #c27a0e;
   --warning-foreground: #ffffff;
-  --destructive: #dc3d4b;
+  --destructive: #d6313f;
   --destructive-foreground: #ffffff;
   --chart-1: #2563eb;
-  --chart-2: #16a36a;
+  --chart-2: #12935f;
   --chart-3: #d58a16;
   --chart-4: #8b5cf6;
   --chart-5: #0e9f9a;
-  --sidebar: #ffffff;
-  --sidebar-accent: #e7efff;
-  --radius: 0.8rem;
-  --terminal-background: #101827;
+  --sidebar: #fbfcff;
+  --sidebar-accent: #e3edff;
+  --radius: 0.75rem;
+  --terminal-background: #0a1226;
   --terminal-selection: #29446f;
   --terminal-selection-foreground: #ffffff;
+
+  /* nilai tambahan EX AETHER (dipakai di bagian bawah file ini) */
+  --exa-radius: 0.6rem;
+  --exa-ring: #3f88ff;
+  --exa-glow: 29, 99, 240;
+  --exa-glow-soft: 77, 148, 255;
+  --exa-glow-alpha: 0.5;
+  --exa-dot: rgba(18, 28, 48, 0.07);
+  --exa-track: #f4f7fc;
+  --exa-thumb: #c3d0e6;
+  --exa-thumb-hover: #1d63f0;
 }
 
 /* Dark palette */
 .dark {
-  --background: #0c1220;
-  --foreground: #e8edf7;
-  --muted-foreground: #9aa8bd;
-  --card: #131d2e;
-  --card-foreground: #e8edf7;
-  --popover: #172338;
-  --popover-foreground: #e8edf7;
-  --muted: #1c2940;
-  --primary: #6b9cff;
-  --primary-foreground: #081326;
-  --secondary: #22324c;
-  --secondary-foreground: #e8edf7;
-  --accent: #1d355b;
-  --accent-foreground: #a9c7ff;
-  --border: #263650;
-  --input: #263650;
-  --ring: #6b9cff;
+  --background: #08122b;
+  --foreground: #e6eeff;
+  --muted-foreground: #9bb0da;
+  --card: #0e1b3c;
+  --card-foreground: #e8eefb;
+  --popover: #12224d;
+  --popover-foreground: #e8eefb;
+  --muted: #162750;
+  --primary: #4d94ff;
+  --primary-foreground: #04102a;
+  --secondary: #1a2e62;
+  --secondary-foreground: #e8eefb;
+  --accent: #173680;
+  --accent-foreground: #b4d3ff;
+  --border: #243865;
+  --input: #2a4070;
+  --ring: #5da0ff;
   --success: #36c98b;
   --success-foreground: #062216;
   --warning: #f2b84b;
@@ -73,24 +83,107 @@
   --chart-3: #f2b84b;
   --chart-4: #b49aff;
   --chart-5: #42c8c2;
-  --sidebar: #101a2b;
-  --sidebar-accent: #1d355b;
-  --terminal-background: #080e18;
+  --sidebar: #0a1531;
+  --sidebar-accent: #173680;
+  --terminal-background: #050b1f;
   --terminal-selection: #29446f;
   --terminal-selection-foreground: #ffffff;
+
+  --exa-ring: #5da0ff;
+  --exa-glow: 47, 123, 255;
+  --exa-glow-soft: 77, 148, 255;
+  --exa-glow-alpha: 1;
+  --exa-dot: rgba(155, 176, 218, 0.09);
+  --exa-track: #08122b;
+  --exa-thumb: #2a4070;
+  --exa-thumb-hover: #2f7bff;
 }
 
-/* Small visual refinements that do not depend on panel component names. */
+/*
+ * Penyempurnaan tampilan. Tema resmi 2.x hanya mengizinkan token,
+ * jadi bagian ini memakai selector elemen dasar saja.
+ */
+
+/* ---- dasar */
+::selection { background: #1d63f0; color: #ffffff; }
+:focus-visible { outline: 2px solid var(--exa-ring); outline-offset: 2px; }
+html { scroll-behavior: smooth; }
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss01";
+}
+h1, h2, h3 { letter-spacing: -0.012em; }
+button, input, select, textarea { border-radius: var(--exa-radius); }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--primary); }
+
+/* ---- latar: cahaya biru dari atas + cahaya yang bergerak sangat pelan */
+body::before {
+  content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none; will-change: transform;
+  opacity: var(--exa-glow-alpha);
+  background:
+    radial-gradient(60% 38% at 50% -8%, rgba(var(--exa-glow-soft), 0.20), transparent 72%),
+    radial-gradient(38% 32% at 16% 24%, rgba(var(--exa-glow), 0.16), transparent 70%),
+    radial-gradient(34% 30% at 86% 30%, rgba(var(--exa-glow-soft), 0.11), transparent 70%),
+    radial-gradient(46% 38% at 52% 96%, rgba(var(--exa-glow), 0.14), transparent 70%);
+  animation: exa-drift 42s ease-in-out infinite;
 }
 
-::selection {
-  background: var(--terminal-selection);
-  color: var(--terminal-selection-foreground);
+/* ---- latar: kisi titik halus, memudar ke tepi layar */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(var(--exa-dot) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(75% 65% at 50% 30%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(75% 65% at 50% 30%, #000 0%, transparent 100%);
 }
 
-:focus-visible {
-  outline-color: var(--ring);
+/* ---- transisi halus (menjawab aksi pengguna) */
+a, button, input, select, textarea {
+  transition: color .18s ease, background-color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .18s ease, opacity .18s ease;
+}
+
+/* ---- tombol: terangkat sedikit + cahaya saat hover, menekan saat diklik */
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(var(--exa-glow), 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+button:not(:disabled):active { transform: translateY(0) scale(0.975); box-shadow: none; }
+button:focus-visible { box-shadow: 0 0 0 4px rgba(var(--exa-glow), 0.28); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---- input: cincin biru saat fokus */
+input:hover:not(:disabled), select:hover:not(:disabled), textarea:hover:not(:disabled) { border-color: rgba(var(--exa-glow-soft), 0.55); }
+input:focus, select:focus, textarea:focus { border-color: var(--exa-ring); box-shadow: 0 0 0 4px rgba(var(--exa-glow), 0.22); outline: none; }
+::placeholder { opacity: .55; }
+
+/* ---- tabel: baris menyala lembut saat disorot */
+tbody tr { transition: background-color .18s ease; }
+tbody tr:hover { background-color: rgba(var(--exa-glow), 0.07); }
+
+/* ---- dialog: muncul dengan lembut, latar belakang diburamkan */
+[role="dialog"], dialog, [class*="ReactModal__Content"] {
+  animation: exa-pop .26s cubic-bezier(.2, .8, .2, 1) backwards;
+  box-shadow: 0 24px 60px -20px rgba(var(--exa-glow), 0.45), 0 0 0 1px rgba(var(--exa-glow-soft), 0.18);
+}
+[class*="ReactModal__Overlay"], dialog::backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* ---- scrollbar */
+* { scrollbar-width: thin; scrollbar-color: var(--exa-thumb) var(--exa-track); }
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--exa-track); }
+::-webkit-scrollbar-thumb { background: var(--exa-thumb); border-radius: 999px; border: 3px solid var(--exa-track); }
+::-webkit-scrollbar-thumb:hover { background: var(--exa-thumb-hover); }
+
+@keyframes exa-drift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(2%, -3%, 0) scale(1.07); } }
+@keyframes exa-pop { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 640px) {
+  body::before { animation: none; }
+  body::after { background-size: 22px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
