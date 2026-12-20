@@ -1,0 +1,1 @@
+EX AETHER 1.0.0 ditargetkan untuk Pterodactyl 2.x yang memiliki perintah tema resmi `p:theme:list`, `p:theme:apply`, dan `p:theme:reset`. Pterodactyl 1.x tidak didukung oleh paket ini. Installer melakukan feature detection dan berhenti tanpa memodifikasi panel jika API tema tidak tersedia.
