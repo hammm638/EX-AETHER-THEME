@@ -1,1 +1,17 @@
+/*
+ * EX AETHER THEME 1.1.0 - lapisan CSS untuk Pterodactyl 1.x
+ * Hanya selector elemen dasar (tidak bergantung pada nama class hasil build).
+ * Warna utama panel diatur lewat palet Tailwind pada saat build.
+ */
+:root { color-scheme: dark; --exa-radius: 0.6rem; --exa-ring: #6b9cff; }
+::selection { background: #29446f; color: #ffffff; }
+:focus-visible { outline: 2px solid var(--exa-ring); outline-offset: 2px; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+#app button, #app input, #app select, #app textarea { border-radius: var(--exa-radius); }
+#app input:focus, #app select:focus, #app textarea:focus { border-color: var(--exa-ring); box-shadow: 0 0 0 3px rgba(107, 156, 255, 0.25); }
+* { scrollbar-width: thin; scrollbar-color: #2c3e5c #0b1220; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0b1220; }
+::-webkit-scrollbar-thumb { background: #2c3e5c; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #4a5c7b; }
 
