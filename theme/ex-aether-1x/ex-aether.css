@@ -1,70 +1,103 @@
 /*
- * EX AETHER THEME 1.2.0 - lapisan CSS (biru + animasi) untuk Pterodactyl 1.x
+ * EX AETHER THEME 1.2.0 - lapisan CSS (biru) untuk Pterodactyl 1.x
  * Hanya selector elemen dasar (tidak bergantung pada nama class hasil build).
  * Warna utama panel diatur lewat palet Tailwind saat build; file ini murni tampilan/animasi
  * dan bisa diganti tanpa rebuild. Semua animasi mati otomatis bila perangkat memilih "kurangi gerakan".
  */
-:root { color-scheme: dark; --exa-radius: 0.65rem; --exa-ring: #4d94ff; --exa-glow: 47, 123, 255; }
+:root {
+  color-scheme: dark;
+  --exa-radius: 0.6rem;
+  --exa-ring: #5da0ff;
+  --exa-glow: 47, 123, 255;
+  --exa-glow-soft: 77, 148, 255;
+  --exa-dot: rgba(155, 176, 218, 0.09);
+  --exa-track: #08122b;
+  --exa-thumb: #2a4070;
+  --exa-thumb-hover: #2f7bff;
+}
 
 /* ---- dasar */
 ::selection { background: #1d63f0; color: #ffffff; }
 :focus-visible { outline: 2px solid var(--exa-ring); outline-offset: 2px; }
-body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+html { scroll-behavior: smooth; }
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+#app h1, #app h2, #app h3 { letter-spacing: -0.012em; }
 #app button, #app input, #app select, #app textarea { border-radius: var(--exa-radius); }
+#app input[type="checkbox"], #app input[type="radio"], #app input[type="range"] { accent-color: #2f7bff; }
 
-/* ---- latar: cahaya biru yang bergerak pelan */
+/* ---- latar: cahaya biru dari atas + cahaya yang bergerak sangat pelan */
 body::before {
   content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none; will-change: transform;
   background:
-    radial-gradient(40% 35% at 18% 20%, rgba(var(--exa-glow), 0.22), transparent 70%),
-    radial-gradient(35% 30% at 82% 28%, rgba(77, 148, 255, 0.16), transparent 70%),
-    radial-gradient(45% 40% at 50% 92%, rgba(29, 99, 240, 0.20), transparent 70%);
-  animation: exa-drift 24s ease-in-out infinite;
+    radial-gradient(60% 38% at 50% -8%, rgba(var(--exa-glow-soft), 0.20), transparent 72%),
+    radial-gradient(38% 32% at 16% 24%, rgba(var(--exa-glow), 0.16), transparent 70%),
+    radial-gradient(34% 30% at 86% 30%, rgba(var(--exa-glow-soft), 0.11), transparent 70%),
+    radial-gradient(46% 38% at 52% 96%, rgba(29, 99, 240, 0.16), transparent 70%);
+  animation: exa-drift 42s ease-in-out infinite;
 }
 
-/* ---- transisi halus */
+/* ---- latar: kisi titik halus, memudar ke tepi layar */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(var(--exa-dot) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(75% 65% at 50% 30%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(75% 65% at 50% 30%, #000 0%, transparent 100%);
+}
+
+/* ---- transisi halus (menjawab aksi pengguna) */
 #app a, #app button, #app input, #app select, #app textarea {
-  transition: color .2s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .2s ease, opacity .2s ease;
+  transition: color .18s ease, background-color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .18s ease, opacity .18s ease;
 }
 
-/* ---- tombol: terangkat + cahaya saat hover, menekan saat diklik */
-#app button:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 8px 20px -8px rgba(var(--exa-glow), 0.65); }
-#app button:not(:disabled):active { transform: translateY(0) scale(0.97); box-shadow: none; }
-#app button:focus-visible { animation: exa-glow 1.6s ease-in-out infinite; }
-#app button:disabled { opacity: .55; }
+/* ---- tombol: terangkat sedikit + cahaya saat hover, menekan saat diklik */
+#app button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(var(--exa-glow), 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+#app button:not(:disabled):active { transform: translateY(0) scale(0.975); box-shadow: none; }
+#app button:focus-visible { box-shadow: 0 0 0 4px rgba(var(--exa-glow), 0.28); }
+#app button:disabled { opacity: .5; cursor: not-allowed; }
 
-/* ---- input: cahaya biru saat fokus */
-#app input:focus, #app select:focus, #app textarea:focus { border-color: var(--exa-ring); box-shadow: 0 0 0 3px rgba(var(--exa-glow), 0.28); }
+/* ---- input: cincin biru saat fokus */
+#app input:hover:not(:disabled), #app select:hover:not(:disabled), #app textarea:hover:not(:disabled) { border-color: rgba(var(--exa-glow-soft), 0.55); }
+#app input:focus, #app select:focus, #app textarea:focus { border-color: var(--exa-ring); box-shadow: 0 0 0 4px rgba(var(--exa-glow), 0.22); outline: none; }
+#app ::placeholder { opacity: .55; }
 
-/* ---- elemen muncul: naik + memudar (hanya saat elemen baru dibuat) */
-#app form, #app table, #app h1, #app h2, #app h3, #app img { animation: exa-fade .5s ease backwards; }
-#app tbody tr, #app li, #app h1, #app h2, #app h3 { animation: exa-rise .5s cubic-bezier(.2, .7, .2, 1) backwards; }
-#app tbody tr:nth-child(1), #app li:nth-child(1) { animation-delay: .03s; }
-#app tbody tr:nth-child(2), #app li:nth-child(2) { animation-delay: .07s; }
-#app tbody tr:nth-child(3), #app li:nth-child(3) { animation-delay: .11s; }
-#app tbody tr:nth-child(4), #app li:nth-child(4) { animation-delay: .15s; }
-#app tbody tr:nth-child(5), #app li:nth-child(5) { animation-delay: .19s; }
-#app tbody tr:nth-child(6), #app li:nth-child(6) { animation-delay: .23s; }
-#app tbody tr:nth-child(7), #app li:nth-child(7) { animation-delay: .27s; }
-#app tbody tr:nth-child(8), #app li:nth-child(8) { animation-delay: .31s; }
-#app tbody tr:nth-child(n+9), #app li:nth-child(n+9) { animation-delay: .35s; }
-#app [role="dialog"], #app dialog, #app [class*="ReactModal__Content"] { animation: exa-pop .3s cubic-bezier(.2, .8, .2, 1) backwards; }
+/* ---- tabel: baris menyala lembut saat disorot */
+#app tbody tr { transition: background-color .18s ease; }
+#app tbody tr:hover { background-color: rgba(var(--exa-glow), 0.07); }
 
-/* ---- scrollbar biru */
-* { scrollbar-width: thin; scrollbar-color: #263a66 #08122b; }
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #08122b; }
-::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #1d63f0, #263a66); border-radius: 8px; }
-::-webkit-scrollbar-thumb:hover { background: #2f7bff; }
+/* ---- halaman login: formulir muncul satu kali saat dibuka */
+#app form { animation: exa-rise .45s cubic-bezier(.2, .7, .2, 1) backwards; }
 
-@keyframes exa-drift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(2%, -3%, 0) scale(1.08); } }
-@keyframes exa-fade { from { opacity: 0; } to { opacity: 1; } }
+/* ---- dialog: muncul dengan lembut, latar belakang diburamkan */
+#app [role="dialog"], #app dialog, [class*="ReactModal__Content"] {
+  animation: exa-pop .26s cubic-bezier(.2, .8, .2, 1) backwards;
+  box-shadow: 0 24px 60px -20px rgba(var(--exa-glow), 0.45), 0 0 0 1px rgba(var(--exa-glow-soft), 0.18);
+}
+[class*="ReactModal__Overlay"], dialog::backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* ---- scrollbar */
+* { scrollbar-width: thin; scrollbar-color: var(--exa-thumb) var(--exa-track); }
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--exa-track); }
+::-webkit-scrollbar-thumb { background: var(--exa-thumb); border-radius: 999px; border: 3px solid var(--exa-track); }
+::-webkit-scrollbar-thumb:hover { background: var(--exa-thumb-hover); }
+
+@keyframes exa-drift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(2%, -3%, 0) scale(1.07); } }
 @keyframes exa-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes exa-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
-@keyframes exa-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--exa-glow), 0); } 50% { box-shadow: 0 0 18px 2px rgba(var(--exa-glow), 0.4); } }
+@keyframes exa-pop { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
 
-@media (max-width: 640px) { body::before { animation: none; } }
+@media (max-width: 640px) {
+  body::before { animation: none; }
+  body::after { background-size: 22px 22px; }
+}
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-  body::before { display: none; }
 }
